@@ -1,0 +1,199 @@
+/* ==========================================================================
+   About Me Section Styles
+   ========================================================================== */
+
+.about {
+  background-color: var(--bg-primary);
+  scroll-margin-top: 4.5rem;
+}
+
+.about .section-header {
+  margin-bottom: var(--space-10);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* Story & Bio Card */
+.about__story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.about__bio-card {
+  padding: var(--space-8);
+}
+
+.about__bio-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.about__bio-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-soft-violet);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.about__bio-title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-bottom: 0.15rem;
+}
+
+.about__bio-subtitle {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+.about__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.about__paragraph {
+  font-size: var(--fs-base);
+  line-height: var(--lh-relaxed);
+  color: var(--text-body);
+}
+
+/* Career Objective Card */
+.about__objective-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-soft-violet) 100%);
+  border-left: 4px solid var(--color-primary);
+}
+
+.about__objective-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-card);
+  color: var(--color-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+}
+
+.about__objective-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.about__objective-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.about__objective-text {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-relaxed);
+  color: var(--text-heading);
+}
+
+/* Interest Cards Grid */
+.about__interests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.about__interest-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  height: 100%;
+}
+
+.about__interest-card--violet:hover {
+  border-color: rgba(79, 70, 229, 0.35);
+}
+
+.about__interest-card--blue:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.about__interest-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-1);
+}
+
+.about__interest-icon--violet {
+  background-color: var(--bg-soft-violet);
+  color: var(--color-primary);
+}
+
+.about__interest-icon--blue {
+  background-color: var(--bg-soft-blue);
+  color: var(--color-secondary-hover);
+}
+
+.about__interest-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  color: var(--text-heading);
+}
+
+.about__interest-desc {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-body);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .about__bio-card {
+    padding: var(--space-6);
+  }
+
+  .about__interests-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__objective-card {
+    flex-direction: column;
+  }
+}

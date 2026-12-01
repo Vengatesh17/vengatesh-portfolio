@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Technical Skills Section Styles (3D Perspective Cards)
+   ========================================================================== */
+
+.skills {
+  position: relative;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  scroll-margin-top: 4.5rem;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.skill-card-perspective {
+  perspective: 1000px;
+  height: 100%;
+}
+
+/* Skill Category Card */
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  padding: var(--space-6);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  will-change: transform;
+  transition:
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.skill-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.skill-card--violet:hover {
+  border-color: rgba(79, 70, 229, 0.35);
+}
+
+.skill-card--blue:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.skill-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.skill-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+
+.skill-card__icon--violet {
+  background-color: var(--bg-soft-violet);
+  color: var(--color-primary);
+}
+
+.skill-card__icon--blue {
+  background-color: var(--bg-soft-blue);
+  color: var(--color-secondary-hover);
+}
+
+.skill-card__title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  line-height: var(--lh-snug);
+}
+
+.skill-card__count {
+  display: inline-block;
+  margin-top: 0.125rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+/* Skill List & Rows */
+.skill-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.skill-item:hover {
+  background-color: var(--bg-card);
+  border-color: rgba(79, 70, 229, 0.25);
+}
+
+.skill-item__main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.skill-item__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+}
+
+.skill-item__logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.skill-item__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-heading);
+  line-height: var(--lh-snug);
+}
+
+/* Skill Level Labels */
+.skill-item__level {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.skill-item__level--fundamentals {
+  background-color: var(--bg-soft-blue);
+  color: var(--color-secondary-hover);
+}
+
+.skill-item__level--familiar {
+  background-color: var(--bg-soft-violet);
+  color: var(--color-primary);
+}
+
+.skill-item__level--learning {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-body);
+}
+
+.skill-item__level--integration {
+  background: linear-gradient(135deg, var(--bg-soft-violet), var(--bg-soft-blue));
+  border: 1px solid rgba(79, 70, 229, 0.18);
+  color: var(--color-primary);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    padding: var(--space-5);
+  }
+
+  .skill-item {
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 400px) {
+  .skill-item {
+    flex-wrap: wrap;
+  }
+}

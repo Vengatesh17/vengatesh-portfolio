@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Application Shell Layout & Ambient 3D Layer
+   ========================================================================== */
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+}
+
+.app-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.app-ambient-bg canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.app-ambient-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.05), transparent 38%),
+    radial-gradient(circle at 88% 72%, rgba(56, 189, 248, 0.06), transparent 40%);
+}
+
+.app-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep light-theme sections crisp while letting subtle 3D depth peek through */
+.app-main .hero,
+.app-main .experience,
+.app-main .education {
+  background-color: rgba(255, 255, 255, 0.84);
+}
+
+.app-main .about,
+.app-main .skills,
+.app-main .projects,
+.app-main .contact {
+  background-color: rgba(248, 250, 252, 0.8);
+}

@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Education Section Styles
+   ========================================================================== */
+
+.education {
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  scroll-margin-top: 4.5rem;
+}
+
+.education__timeline {
+  position: relative;
+  max-width: var(--container-lg);
+  margin-inline: auto;
+  padding-left: 3.75rem;
+}
+
+/* Vertical Timeline Spine */
+.education__timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 1.375rem;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 100%
+  );
+  border-radius: var(--radius-full);
+  opacity: 0.35;
+}
+
+.education__item {
+  position: relative;
+}
+
+.education__marker {
+  position: absolute;
+  left: -3.75rem;
+  top: 0.25rem;
+  z-index: var(--z-base);
+}
+
+.education__marker-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--text-on-primary);
+  box-shadow: 0 0 0 6px var(--bg-soft-violet), var(--shadow-sm);
+}
+
+.education__card {
+  padding: var(--space-8);
+}
+
+.education__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--space-6);
+}
+
+.education__heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.education__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.education__degree {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  line-height: var(--lh-snug);
+}
+
+.education__institution {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.education__cgpa-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.5rem;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--bg-soft-violet), var(--bg-soft-blue));
+  border: 1px solid rgba(79, 70, 229, 0.16);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.education__cgpa-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.education__cgpa-value {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+/* Editable Placeholders Grid */
+.education__details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.education__detail-box {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-color-strong);
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.education__detail-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.education__detail-box--violet .education__detail-head {
+  color: var(--color-primary);
+}
+
+.education__detail-box--blue .education__detail-head {
+  color: var(--color-secondary-hover);
+}
+
+.education__detail-head h4 {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+}
+
+.education__detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.education__placeholder-item {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-body);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .education__details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .education__timeline {
+    padding-left: 0;
+  }
+
+  .education__timeline::before,
+  .education__marker {
+    display: none;
+  }
+
+  .education__card {
+    padding: var(--space-6);
+  }
+
+  .education__header {
+    flex-direction: column;
+  }
+
+  .education__cgpa-box {
+    flex-direction: row;
+    gap: var(--space-3);
+    width: 100%;
+    justify-content: space-between;
+  }
+}

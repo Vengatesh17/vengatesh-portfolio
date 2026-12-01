@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Contact Section Styles
+   ========================================================================== */
+
+.contact {
+  position: relative;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  scroll-margin-top: 4.5rem;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* Left Column: Profile & Editable Channels */
+.contact__profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.contact__avatar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--text-on-primary);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+}
+
+.contact__name {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  line-height: var(--lh-snug);
+}
+
+.contact__role {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.contact__education-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--bg-soft-violet), var(--bg-soft-blue));
+  border: 1px solid rgba(79, 70, 229, 0.14);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-heading);
+}
+
+.contact__education-pill svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.contact__channels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.contact__channel-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.contact__channel-card--interactive:hover {
+  background-color: var(--bg-card);
+  border-color: rgba(79, 70, 229, 0.35);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact__channel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.contact__channel-icon--violet {
+  background-color: var(--bg-soft-violet);
+  color: var(--color-primary);
+}
+
+.contact__channel-icon--blue {
+  background-color: var(--bg-soft-blue);
+  color: var(--color-secondary-hover);
+}
+
+.contact__channel-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact__channel-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  color: var(--text-muted);
+}
+
+.contact__channel-value {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-heading);
+  word-break: break-word;
+}
+
+/* Right Column: Contact Form */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-8);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact__form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.contact__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-heading);
+}
+
+.contact__label span {
+  color: var(--color-primary);
+}
+
+.contact__input {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-heading);
+  font-size: var(--fs-sm);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.contact__input::placeholder {
+  color: var(--text-muted);
+}
+
+.contact__input:focus {
+  outline: none;
+  background-color: var(--bg-card);
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.contact__input--error {
+  border-color: #DC2626;
+}
+
+.contact__input--error:focus {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+}
+
+.contact__textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+.contact__error {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: #DC2626;
+}
+
+.contact__feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+
+.contact__feedback svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.contact__feedback--info {
+  background: linear-gradient(135deg, var(--bg-soft-violet), var(--bg-soft-blue));
+  border: 1px solid rgba(79, 70, 229, 0.18);
+  color: var(--text-heading);
+}
+
+.contact__feedback--info svg {
+  color: var(--color-primary);
+}
+
+.contact__feedback--delivered {
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+}
+
+.contact__feedback--error {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+}
+
+.contact__submit-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.contact__submit-btn {
+  border-radius: var(--radius-full);
+}
+
+.contact__spinner {
+  animation: contactSpin 0.9s linear infinite;
+}
+
+@keyframes contactSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact__profile-card,
+  .contact__form {
+    padding: var(--space-6);
+  }
+
+  .contact__form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__submit-btn {
+    width: 100%;
+  }
+}
