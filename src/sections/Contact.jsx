@@ -3,9 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
   CheckCircle2,
+  ExternalLink,
   GraduationCap,
-  Info,
-  Loader2,
   Mail,
   Send,
   User,
@@ -15,7 +14,7 @@ import { GitHubIcon, LinkedInIcon } from '../components/SocialIcons.jsx';
 import {
   CONTACT_INFO,
   CONTACT_SECTION,
-  submitContactMessage,
+  buildGmailComposeUrl,
 } from '../data/contact.js';
 import './Contact.css';
 
@@ -82,8 +81,8 @@ function ContactChannelItem({ icon: Icon, label, value, href, accent }) {
     return (
       <motion.a
         href={href}
-        target={href.startsWith('mailto:') ? undefined : '_blank'}
-        rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+        target="_blank"
+        rel="noopener noreferrer"
         className="contact__channel-card contact__channel-card--interactive"
         whileHover={{ y: -2 }}
         transition={{ duration: 0.18 }}
@@ -99,9 +98,8 @@ function ContactChannelItem({ icon: Icon, label, value, href, accent }) {
 function Contact() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [feedback, setFeedback] = useState('');
-  const [wasDelivered, setWasDelivered] = useState(false);
+  const [gmailActionUrl, setGmailActionUrl] = useState('');
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -115,50 +113,41 @@ function Contact() {
       });
     }
 
-    if (status === 'success' || status === 'error') {
-      setStatus('idle');
+    if (feedback) {
       setFeedback('');
+      setGmailActionUrl('');
     }
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
     const validationErrors = validateFields(values);
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      setStatus('idle');
       setFeedback('');
+      setGmailActionUrl('');
       return;
     }
 
     setErrors({});
-    setStatus('loading');
-    setFeedback('');
 
-    try {
-      const result = await submitContactMessage({
-        name: values.name.trim(),
-        email: values.email.trim(),
-        subject: values.subject.trim(),
-        message: values.message.trim(),
-      });
+    const gmailUrl = buildGmailComposeUrl({
+      name: values.name,
+      email: values.email,
+      subject: values.subject,
+      message: values.message,
+    });
 
-      setStatus('success');
-      setWasDelivered(Boolean(result.delivered));
-      setFeedback(result.message);
-      if (result.delivered) {
-        setValues(INITIAL_VALUES);
-      }
-    } catch (err) {
-      setStatus('error');
-      setWasDelivered(false);
-      setFeedback(
-        err instanceof Error
-          ? err.message
-          : 'Something went wrong while validating your message.'
-      );
-    }
+    // Open synchronously inside the submit gesture so browsers allow the new tab
+    const openedWindow = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+
+    setGmailActionUrl(gmailUrl);
+    setFeedback(
+      openedWindow
+        ? 'Gmail Compose opened in a new tab with your message pre-filled. Review and click Send in Gmail to deliver it.'
+        : 'Your message is ready! Click "Open Gmail Compose" below to send it via Gmail.'
+    );
   };
 
   return (
@@ -198,11 +187,8 @@ function Contact() {
                 <ContactChannelItem
                   icon={Mail}
                   label="Email"
-                  value={
-                    CONTACT_INFO.email ||
-                    'Editable email placeholder (set in src/data/contact.js)'
-                  }
-                  href={CONTACT_INFO.email ? `mailto:${CONTACT_INFO.email}` : ''}
+                  value={CONTACT_INFO.email}
+                  href={CONTACT_INFO.gmailComposeUrl}
                   accent="violet"
                 />
 
@@ -228,6 +214,18 @@ function Contact() {
                   accent="violet"
                 />
               </div>
+
+              <motion.a
+                href={CONTACT_INFO.gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--primary contact__email-btn"
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <Mail size={17} aria-hidden="true" />
+                <span>Email Me</span>
+              </motion.a>
             </div>
           </ScrollReveal>
 
@@ -371,27 +369,28 @@ function Contact() {
               <AnimatePresence>
                 {feedback && (
                   <motion.div
-                    className={`contact__feedback ${
-                      status === 'error'
-                        ? 'contact__feedback--error'
-                        : wasDelivered
-                        ? 'contact__feedback--delivered'
-                        : 'contact__feedback--info'
-                    }`}
+                    className="contact__feedback contact__feedback--info"
                     role="status"
                     aria-live="polite"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                   >
-                    {status === 'error' ? (
-                      <AlertCircle size={18} aria-hidden="true" />
-                    ) : wasDelivered ? (
-                      <CheckCircle2 size={18} aria-hidden="true" />
-                    ) : (
-                      <Info size={18} aria-hidden="true" />
-                    )}
-                    <span>{feedback}</span>
+                    <CheckCircle2 size={18} aria-hidden="true" />
+                    <div className="contact__feedback-body">
+                      <span>{feedback}</span>
+                      {gmailActionUrl && (
+                        <a
+                          href={gmailActionUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="contact__feedback-link"
+                        >
+                          <span>Open Gmail Compose</span>
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -400,25 +399,11 @@ function Contact() {
                 <motion.button
                   type="submit"
                   className="btn btn--primary btn--lg contact__submit-btn"
-                  disabled={status === 'loading'}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  {status === 'loading' ? (
-                    <>
-                      <Loader2
-                        size={17}
-                        className="contact__spinner"
-                        aria-hidden="true"
-                      />
-                      <span>Validating...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send size={16} aria-hidden="true" />
-                      <span>Send Message</span>
-                    </>
-                  )}
+                  <Send size={16} aria-hidden="true" />
+                  <span>Send Message</span>
                 </motion.button>
               </div>
             </form>

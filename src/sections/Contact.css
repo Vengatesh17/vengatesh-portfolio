@@ -144,6 +144,12 @@
   word-break: break-word;
 }
 
+.contact__email-btn {
+  width: 100%;
+  border-radius: var(--radius-full);
+  padding: 0.85rem 1.5rem;
+}
+
 /* Right Column: Contact Form */
 .contact__form {
   display: flex;
@@ -248,6 +254,28 @@
 
 .contact__feedback--info svg {
   color: var(--color-primary);
+}
+
+.contact__feedback-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.contact__feedback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact__feedback-link:hover {
+  color: var(--color-primary-hover);
 }
 
 .contact__feedback--delivered {
